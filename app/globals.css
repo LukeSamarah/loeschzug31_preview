@@ -6,10 +6,10 @@
 @theme inline { --color-background: var(--background); --color-foreground: var(--foreground); --color-primary: var(--primary); --color-card: var(--card); --color-muted-foreground: var(--muted); --color-border: var(--line); --font-sans: 'Arial', 'Helvetica Neue', sans-serif; --font-serif: Georgia, serif; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--background); }
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, 'Helvetica Neue', sans-serif; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, 'Helvetica Neue', sans-serif; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 .topline { background: var(--dark); color: #f4f3ef; display: flex; justify-content: space-between; padding: 10px 4vw; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
-.site-header { align-items: center; display: flex; justify-content: space-between; padding: 22px 4vw; border-bottom: 1px solid var(--line); }
+.site-header { align-items: center; background: rgba(244, 243, 239, .88); backdrop-filter: blur(10px); display: flex; justify-content: space-between; padding: 18px 4vw; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
 .brand { align-items: center; display: flex; gap: 11px; font-size: 20px; font-weight: 900; letter-spacing: -.06em; line-height: .75; }
 .brand small { font-size: 9px; letter-spacing: .2em; }
 .brand-mark { align-items: center; background: var(--primary); border-radius: 11px; color: white; display: flex; font-size: 17px; height: 36px; justify-content: center; width: 36px; }
