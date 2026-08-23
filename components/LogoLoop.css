@@ -2,51 +2,88 @@
   position: relative;
   overflow: hidden;
   width: 100%;
-  background: #191a19;
-  padding: 22px 0;
+  background: var(--logoloop-fade-color, #191a19);
+  padding: 26px 0;
 }
 
 .logoloop__track {
   display: flex;
-  align-items: center;
   width: max-content;
   will-change: transform;
-  user-select: none;
+}
+
+.logoloop__list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: max-content;
 }
 
 .logoloop__item {
   flex: 0 0 auto;
+  display: flex;
+  align-items: center;
   line-height: 0;
+  user-select: none;
 }
 
-.logoloop__item img {
-  display: block;
+.logoloop__link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logoloop__item img,
+.logoloop__node {
+  display: inline-flex;
+  align-items: center;
   width: auto;
   object-fit: contain;
   filter: grayscale(1) brightness(0) invert(1);
-  opacity: .8;
-  transition: opacity .2s ease, transform .2s ease;
+  opacity: .72;
+  transition: opacity .25s ease, transform .25s ease;
 }
 
-.logoloop__item:hover img {
+.logoloop__node {
+  color: #fff;
+  font-size: calc(var(--logoloop-height, 48px) * .34);
+  font-weight: 800;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  filter: none;
+}
+
+.logoloop--scale .logoloop__item:hover img,
+.logoloop--scale .logoloop__item:hover .logoloop__node {
   opacity: 1;
-  transform: scale(1.08);
+  transform: scale(1.1);
 }
 
-.logoloop::before,
-.logoloop::after {
+.logoloop--fade::before,
+.logoloop--fade::after {
   content: '';
   position: absolute;
   z-index: 1;
   top: 0;
   bottom: 0;
-  width: clamp(28px, 8vw, 120px);
+  width: clamp(40px, 10vw, 160px);
   pointer-events: none;
 }
 
-.logoloop::before { left: 0; background: linear-gradient(90deg, #191a19, transparent); }
-.logoloop::after { right: 0; background: linear-gradient(270deg, #191a19, transparent); }
+.logoloop--fade::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--logoloop-fade-color, #191a19), transparent);
+}
+
+.logoloop--fade::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--logoloop-fade-color, #191a19), transparent);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .logoloop__track { transform: translate3d(0, 0, 0) !important; }
+  .logoloop__track {
+    transform: translate3d(0, 0, 0) !important;
+  }
 }
