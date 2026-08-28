@@ -57,7 +57,7 @@ export default function Home() {
       <section className="coming-soon section-pad" style={{ textAlign: 'center', padding: '8rem 2rem', background: 'linear-gradient(180deg, #1a1b1a 0%, #0f100f 100%)' }}>
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>
           <p className="eyebrow" style={{ color: '#999', marginBottom: '1.5rem' }}>In Kürze verfügbar</p>
-          <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', marginBottom: '1.5rem', lineHeight: 1.1 }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)', marginBottom: '1.5rem', lineHeight: 1.1, color: '#fff' }}>
             Weitere Informationen<br />
             <em style={{ fontStyle: 'italic', color: '#c41e3a' }}>folgen in Kürze.</em>
           </h2>
